@@ -1,24 +1,85 @@
+/* Main Website Design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: lightblue;
-    font-family: Arial;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eef0ff, #e5edff);
+    color: #25264b;
+    min-height: 100vh;
+    padding: 35px 20px;
 }
 
-h1 {
-    color: blue;
-    text-align: center;
-}
-
+/* Main Container */
 .container {
-    background-color: white;
-    width: 600px;
-    margin: 50px auto;
-    padding: 30px;
-    border-radius: 15px;
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(65, 60, 150, 0.12);
 }
 
-.task {
-    background-color: lightgray;
+/* Heading */
+h1 {
+    color: #5145cd;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* Paragraph */
+p {
+    color: #777b9b;
+    margin-bottom: 20px;
+}
+
+/* Input */
+input[type="text"] {
+    width: 75%;
     padding: 15px;
-    margin: 10px;
-    border-radius: 8px;
+    border: 1px solid #dcdcff;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+input[type="text"]:focus {
+    border-color: #6558e8;
+    box-shadow: 0 0 0 3px #6558e822;
+}
+
+/* Buttons */
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6558e8, #3985ed);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #6558e844;
+}
+
+/* Task Items */
+li {
+    list-style: none;
+    background: #f6f7ff;
+    padding: 17px;
+    margin-top: 14px;
+    border-radius: 12px;
+    border-left: 4px solid #6558e8;
+    transition: 0.3s;
+}
+
+li:hover {
+    background: #eef0ff;
+    transform: translateX(4px);
 }
