@@ -1,117 +1,177 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>TaskFlow | My Dashboard</title>
-
     <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
 </head>
-
 <body>
 
 <div class="container">
 
-    <!-- Header -->
-    <header>
-        <p>MY WORKSPACE</p>
-
-        <h1>Welcome to TaskFlow 👋</h1>
-
-        <p>Organize your day. Achieve your goals.</p>
-    </header>
-
-
-    <!-- Statistics Section -->
-    <section class="stats">
-
-        <div class="stat-card">
-            <h3>📋 All Tasks</h3>
-            <h2>{{ total_tasks }}</h2>
-            <p>Total tasks created</p>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <span>TaskFlow</span>
         </div>
 
-        <div class="stat-card">
-            <h3>✅ Completed</h3>
-            <h2>{{ completed_tasks }}</h2>
-            <p>Successfully completed</p>
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU</p>
+
+            <a href="{% url 'home' %}" class="menu-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'home' %}" class="menu-item">
+                <span>✓</span> My Tasks
+            </a>
         </div>
 
-        <div class="stat-card">
-            <h3>⏳ Pending</h3>
-            <h2>{{ pending_tasks }}</h2>
-            <p>Tasks remaining</p>
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div class="profile-info">
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout-link">
+                ↪ Logout
+            </a>
         </div>
+    </aside>
 
-    </section>
+    <!-- Main Content -->
+    <main class="main-content">
 
+        <header class="topbar">
+            <div>
+                <p class="welcome-label">WORKSPACE</p>
+                <h1>Dashboard</h1>
+            </div>
 
-    <!-- Task Section -->
-    <section class="task-section">
+            <div class="topbar-user">
+                <span>Welcome, {{ request.user.username }}</span>
+                <div class="profile-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+            </div>
+        </header>
 
-        <h2>My Tasks</h2>
+        <section class="welcome-banner">
+            <div>
+                <p class="banner-small">YOUR PRODUCTIVITY SPACE</p>
+                <h2>Good to see you, {{ request.user.username }}!</h2>
+                <p>Plan your day, manage your tasks and stay productive.</p>
+            </div>
+            
+        </section>
 
-        <p>Your personal productivity space</p>
+        <!-- Statistics -->
+        <section class="stats-grid">
 
+            <div class="stat-card">
+                <div class="stat-icon total-icon">▤</div>
+                <p>Total Tasks</p>
+                <h2>{{ total_tasks }}</h2>
+                <small>All your tasks</small>
+            </div>
 
-        {% for task in tasks %}
+            <div class="stat-card">
+                <div class="stat-icon completed-icon">✓</div>
+                <p>Completed</p>
+                <h2>{{ completed_tasks }}</h2>
+                <small>Successfully finished</small>
+            </div>
 
-        <div class="task-card">
+            <div class="stat-card">
+                <div class="stat-icon pending-icon">◷</div>
+                <p>Pending</p>
+                <h2>{{ pending_tasks }}</h2>
+                <small>Tasks remaining</small>
+            </div>
 
-            <div class="task-info">
+        </section>
 
-                <h3>{{ task.title }}</h3>
+        <!-- Tasks Section -->
+        <section class="tasks-section">
 
-                <p>{{ task.description|default:"No description available." }}</p>
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage your daily activities</p>
+                </div>
+
+                <form method="POST" action="{% url 'add_task' %}" class="add-task-form">
+                    {% csrf_token %}
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter your new task..."
+                        maxlength="200"
+                        required
+                    >
+                    <button type="submit">+ Add Task</button>
+                </form>
+            </div>
+
+            <div class="task-list">
+
+                {% for task in tasks %}
+                    <div class="task-item">
+
+                        <div class="task-left">
+                            <div class="task-checkbox">
+                                {% if task.completed %}
+                                    ✓
+                                {% else %}
+                                    ○
+                                {% endif %}
+                            </div>
+
+                            <div class="task-details">
+                                <h3>{{ task.title }}</h3>
+                                <small>
+                                    Created {{ task.created_at|date:"d M Y" }}
+                                </small>
+                            </div>
+                        </div>
+
+                        {% if task.completed %}
+                            <span class="task-status completed-status">
+                                Completed
+                            </span>
+                        {% else %}
+                            <span class="task-status pending-status">
+                                Pending
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+                    <div class="empty-state">
+                        <div class="empty-icon">✓</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task using the box above.</p>
+                    </div>
+                {% endfor %}
 
             </div>
 
+        </section>
 
-            <div class="task-status">
+        <footer class="footer">
+    Desinged by ❤️  <strong>شيخ محمد ريحان</strong>
+</footer>
 
-                {% if task.completed %}
-
-                    <span class="completed">
-                        ✓ Completed
-                    </span>
-
-                {% else %}
-
-                    <span class="pending">
-                        ● Pending
-                    </span>
-
-                {% endif %}
-
-            </div>
-
-        </div>
-
-
-        {% empty %}
-
-        <div class="empty-state">
-
-            <h2>✨ No Tasks Yet</h2>
-
-            <p>Your workspace is waiting for your first task!</p>
-
-        </div>
-
-        {% endfor %}
-
-    </section>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>Made with 💜 | TaskFlow Dashboard</p>
-
-    </footer>
+    </main>
 
 </div>
 

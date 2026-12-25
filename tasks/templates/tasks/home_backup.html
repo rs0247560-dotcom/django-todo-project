@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | My Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <p>MY WORKSPACE</p>
+
+        <h1>Welcome to TaskFlow 👋</h1>
+
+        <p>Organize your day. Achieve your goals.</p>
+    </header>
+
+
+    <!-- Statistics Section -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>📋 All Tasks</h3>
+            <h2>{{ total_tasks }}</h2>
+            <p>Total tasks created</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>✅ Completed</h3>
+            <h2>{{ completed_tasks }}</h2>
+            <p>Successfully completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>⏳ Pending</h3>
+            <h2>{{ pending_tasks }}</h2>
+            <p>Tasks remaining</p>
+        </div>
+
+    </section>
+
+
+    <!-- Task Section -->
+    <section class="task-section">
+
+        <h2>My Tasks</h2>
+
+        <p>Your personal productivity space</p>
+
+
+        {% for task in tasks %}
+
+        <div class="task-card">
+
+            <div class="task-info">
+
+                <h3>{{ task.title }}</h3>
+
+                <p>{{ task.description|default:"No description available." }}</p>
+
+            </div>
+
+
+            <div class="task-status">
+
+                {% if task.completed %}
+
+                    <span class="completed">
+                        ✓ Completed
+                    </span>
+
+                {% else %}
+
+                    <span class="pending">
+                        ● Pending
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <h2>✨ No Tasks Yet</h2>
+
+            <p>Your workspace is waiting for your first task!</p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>Made with 💜 | TaskFlow Dashboard</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

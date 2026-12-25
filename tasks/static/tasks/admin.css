@@ -1,0 +1,98 @@
+/* TaskFlow Admin Theme */
+
+:root {
+    --primary: #087f72;
+    --dark: #102c2a;
+    --light: #f3f8f7;
+}
+
+/* Main background */
+body {
+    background: var(--light) !important;
+    font-family: Arial, sans-serif !important;
+}
+
+/* Header */
+#header {
+    background: linear-gradient(110deg, #102c2a, #087f72) !important;
+    color: white !important;
+    padding: 15px 25px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+#branding h1,
+#branding h1 a {
+    color: white !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+}
+
+/* Header links */
+#user-tools,
+#user-tools a {
+    color: white !important;
+}
+
+/* Main content */
+#content {
+    padding: 25px !important;
+}
+
+/* Module headings */
+.module h2,
+.module caption {
+    background: linear-gradient(110deg, #102c2a, #087f72) !important;
+    color: white !important;
+    padding: 13px !important;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Tables */
+#content-main .module {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2ece9;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+/* Links */
+a:link, a:visited {
+    color: #087f72;
+}
+
+a:hover {
+    color: #064e45;
+}
+
+/* Buttons */
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input {
+    background: #087f72 !important;
+    color: white !important;
+    border-radius: 7px !important;
+    border: none !important;
+    padding: 9px 16px !important;
+}
+
+.button:hover,
+input[type=submit]:hover {
+    background: #065f55 !important;
+}
+
+/* Form fields */
+input, textarea, select {
+    border-radius: 6px !important;
+}
+
+/* Login page */
+.login #container {
+    border-radius: 15px !important;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,.10);
+}
+
+.login #header {
+    text-align: center;
+}

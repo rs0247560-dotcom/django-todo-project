@@ -37,6 +37,18 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('login')
+@login_required
+def add_task(request):
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+
+        if title:
+            Task.objects.create(
+                user=request.user,
+                title=title
+            )
+
+    return redirect('home')
 
 
 @login_required
@@ -48,7 +60,7 @@ def home(request):
     total_tasks = tasks.count()
     completed_tasks = tasks.filter(completed=True).count()
     pending_tasks = tasks.filter(completed=False).count()
-
+    
     return render(request, 'tasks/home.html', {
         'tasks': tasks,
         'total_tasks': total_tasks,
